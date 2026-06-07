@@ -1,0 +1,58 @@
+# ---------------------------------------------------------------------------
+# Dependencies (Never commit these, regenerate via npm install / yarn install)
+# ---------------------------------------------------------------------------
+node_modules/
+/client/node_modules/
+/server/node_modules/
+
+# ---------------------------------------------------------------------------
+# Production Builds (Generated frontend assets and compiled backend code)
+# ---------------------------------------------------------------------------
+/client/build/
+/client/dist/
+/server/dist/
+out/
+.next/
+
+# ---------------------------------------------------------------------------
+# Environment Variables & Secrets (Crucial for security)
+# ---------------------------------------------------------------------------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env.json
+
+# ---------------------------------------------------------------------------
+# Logs and Diagnostics
+# ---------------------------------------------------------------------------
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# ---------------------------------------------------------------------------
+# Testing and Coverage
+# ---------------------------------------------------------------------------
+/coverage/
+.nyc_output/
+
+# ---------------------------------------------------------------------------
+# IDEs, Editors, and System Files
+# ---------------------------------------------------------------------------
+.eslintcache
+.stylelintcache
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db

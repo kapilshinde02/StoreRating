@@ -1,0 +1,122 @@
+import { useState } from "react";
+import api from "../services/api";
+
+function Login() {
+
+    const [email, setEmail] =
+        useState("");
+
+    const [password, setPassword] =
+        useState("");
+
+    const handleLogin = async (e) => {
+
+        e.preventDefault();
+
+        try {
+
+            const response =
+                await api.post(
+                    "/auth/login",
+                    {
+                        email,
+                        password
+                    }
+                );
+
+            localStorage.setItem(
+                "token",
+                response.data.token
+            );
+
+            localStorage.setItem(
+                "role",
+                response.data.role
+            );
+
+            if (response.data.role === "ADMIN") {
+                window.location.href = "/admin";
+            }
+            else if (
+                response.data.role === "STORE_OWNER"
+            ) {
+                window.location.href = "/owner";
+            }
+            else {
+                window.location.href = "/stores";
+            }
+
+            console.log(
+                response.data
+            );
+
+        } catch (error) {
+
+            alert(
+                error.response?.data?.message ||
+                "Login Failed"
+            );
+
+        }
+    };
+
+    return (
+        <div>
+
+            <h1>
+                Store Rating Login
+            </h1>
+
+            <form
+                onSubmit={handleLogin}
+            >
+
+                <input
+                    type="email"
+                    placeholder="Email"
+                    value={email}
+                    onChange={(e) =>
+                        setEmail(
+                            e.target.value
+                        )
+                    }
+                />
+
+                <br />
+                <br />
+
+                <input
+                    type="password"
+                    placeholder="Password"
+                    value={password}
+                    onChange={(e) =>
+                        setPassword(
+                            e.target.value
+                        )
+                    }
+                />
+
+                <br />
+                <br />
+
+                <button>
+                    Login
+                </button>
+
+
+            </form>
+            <p>
+
+                New User?
+
+                <a href="/register">
+                    Register Here
+                </a>
+
+            </p>
+
+        </div>
+    );
+}
+
+export default Login;
